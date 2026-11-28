@@ -170,6 +170,7 @@ Outros comandos:
 | Comando | Para quê |
 |---|---|
 | `npm run db:generate` | Gera uma nova migration em `drizzle/` depois de mudar `src/server/db/schema.ts` |
+| `npm run verificar:producao -- https://SEU-SITE` | Confere, **sem criar dados**, que o site publicado bloqueia o que deve bloquear (arquivos sem login, admin, uploads de outra origem…). |
 | `npm run seed:edg -- --nome "Nome" --login email` | Cria um EDG pelo terminal (SSH). A senha provisória aparece uma vez. |
 | `npm run seed:inscricoes -- --planilha pessoas.xlsx --zip selfies.zip --formulario <slug> [--youtube URL]` | Gera inscrições **de teste** a partir de uma planilha e de selfies. Recusa rodar em produção sem `--producao`. |
 
@@ -182,4 +183,4 @@ Outros comandos:
 - Migrations rodam no build (`scripts/migrate.mjs --build`) e de novo quando o servidor sobe (`src/instrumentation.ts`), com lock no MySQL.
 - Testes de permissão: `tests/permissoes/`. Fluxos ponta a ponta: `tests/e2e/`.
 
-**Por que os testes de permissão não rodam contra produção:** eles criam e apagam dados. Rode-os localmente (ou num banco de homologação) com `TEST_DATABASE_URL=... npm test`. Em produção, a verificação é feita por requisições sem login (ex.: `/arquivos/...` deve responder 401).
+**Por que os testes de permissão não rodam contra produção:** eles criam e apagam dados. Rode-os localmente (ou num banco de homologação) com `TEST_DATABASE_URL=... npm test`. Em produção, use `npm run verificar:producao -- https://SEU-SITE`: só faz requisições sem login e não grava nada.

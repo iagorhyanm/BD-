@@ -19,6 +19,7 @@
     "db:migrate": "node scripts/migrate.mjs",
     "db:up": "docker compose up -d mysql",
     "seed:edg": "tsx --conditions=react-server scripts/seed-edg.ts",
+    "verificar:producao": "node scripts/verificar-producao.mjs",
     "seed:inscricoes": "tsx --conditions=react-server scripts/seed-inscricoes.ts"
   },
   "dependencies": {
