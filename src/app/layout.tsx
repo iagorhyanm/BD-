@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: tema.descricao,
   applicationName: tema.nome,
   appleWebApp: { capable: true, title: tema.nome, statusBarStyle: "default" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {

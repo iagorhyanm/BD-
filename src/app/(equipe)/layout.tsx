@@ -3,7 +3,7 @@ import { exigirAtorPagina } from "@/server/auth/atual";
 import { edicaoAtual } from "@/server/edicao-atual";
 import { listarEdicoes } from "@/server/dados/edicoes";
 import { MenuLateral, NavInferior, SeletorEdicao } from "@/components/navegacao";
-import { tema } from "@/theme.config";
+import { Faixa, Marca } from "@/components/marca";
 
 export const dynamic = "force-dynamic";
 
@@ -15,10 +15,10 @@ export default async function LayoutEquipe({ children }: { children: React.React
       <MenuLateral edg={ator.papel === "edg"} nome={ator.nome} />
       <div className="lg:pl-64">
         <header className="sticky top-0 z-20 border-b border-borda bg-superficie/90 backdrop-blur">
+          <Faixa className="lg:hidden" />
           <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4">
-            <Link href="/" className="flex items-center gap-2 lg:hidden">
-              <img src={tema.logo} alt="" className="size-9 rounded-xl" />
-              <span className="font-extrabold">{tema.nome}</span>
+            <Link href="/" className="flex items-center lg:hidden" aria-label="Página inicial">
+              <Marca className="h-7" />
             </Link>
             <span className="hidden text-sm text-suave lg:block">Olá, {ator.nome.split(" ")[0]} 👋</span>
             <SeletorEdicao edicoes={edicoes.map((e) => ({ id: e.id, nome: e.nome }))} atual={atual?.id ?? null} />

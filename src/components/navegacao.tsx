@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Shield, Menu, LogOut, KeyRound } from "lucide-react";
 import { ITENS } from "./menu-itens";
+import { Faixa, Marca } from "./marca";
 import { cn } from "@/lib/utils";
 import { tema } from "@/theme.config";
 import { Select } from "./ui/campos";
@@ -40,12 +41,10 @@ export function MenuLateral({ edg, nome }: { edg: boolean; nome: string }) {
   const path = usePathname();
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-borda bg-superficie lg:flex">
-      <Link href="/" className="flex items-center gap-3 px-5 py-5">
-        <img src={tema.logo} alt="" className="size-10 rounded-xl" />
-        <div>
-          <p className="font-extrabold leading-tight">{tema.nome}</p>
-          <p className="text-xs text-suave">{tema.subtitulo}</p>
-        </div>
+      <Faixa />
+      <Link href="/" className="block px-5 py-5" aria-label="Página inicial">
+        <Marca className="h-9" />
+        <p className="mt-1 text-xs font-semibold text-suave">{tema.subtitulo}</p>
       </Link>
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3" aria-label="Menu principal">
         {ITENS.map((i) => (

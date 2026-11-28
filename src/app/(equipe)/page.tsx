@@ -3,6 +3,7 @@ import { CalendarDays, MapPin, UserPlus, AlertTriangle, Wrench, Pin, ChevronRigh
 import { contextoPagina } from "@/server/pagina";
 import { resumoPainel } from "@/server/dados/painel";
 import { Avatar, Card } from "@/components/ui/basicos";
+import { Faixa } from "@/components/marca";
 import { Button } from "@/components/ui/button";
 import { fmt } from "@/lib/tempo";
 import { ESTADO_EQUIP_ROTULO } from "@/lib/rotulos";
@@ -52,7 +53,8 @@ export default async function Painel() {
         <h1 className="text-2xl font-bold tracking-tight">Olá, {ator.nome.split(" ")[0]}! 🎶</h1>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="md:col-span-2 bg-[linear-gradient(135deg,var(--primaria),color-mix(in_srgb,var(--primaria)_70%,var(--destaque)))] text-primaria-texto border-0">
+        <Card className="relative overflow-hidden md:col-span-2 border-0 bg-primaria pb-6 text-primaria-texto">
+          <Faixa className="absolute inset-x-0 bottom-0" />
           <p className="mb-1 flex items-center gap-2 text-sm font-semibold opacity-90">
             <CalendarDays className="size-4" /> Próximo compromisso
           </p>

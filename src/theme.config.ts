@@ -7,22 +7,26 @@ export const tema = {
   nome: "Bandinha",
   subtitulo: "EJC Marabá",
   descricao: "Gestão da equipe de música do EJC Marabá",
-  /** Arquivo em /public. Pode ser .svg ou .png. */
-  logo: "/icons/logo.svg",
+  /** Ícone (quadrado) em /public. Pode ser .svg ou .png. */
+  logo: "/icons/logo.png",
+  /** Logo completa (ícone + nome), usada no topo das páginas. */
+  logoCompleto: "/icons/logo-bandinha.png",
+  /** As quatro cores da faixa embaixo do nome “BANDINHA”. */
+  faixa: ["#FFDE59", "#FF3131", "#004AAD", "#7ED957"],
   cores: {
-    primaria: "#5B3CDD", // botões, links, destaques
+    primaria: "#004AAD", // botões, links, destaques
     primariaTexto: "#FFFFFF", // texto em cima da primária
-    destaque: "#F5A524", // detalhes quentes (âmbar)
-    destaqueTexto: "#2A1A00",
-    fundo: "#F7F5FF", // fundo da página
+    destaque: "#FFDE59", // detalhes quentes (amarelo da faixa)
+    destaqueTexto: "#1A1A1A",
+    fundo: "#F6F7FA", // fundo da página
     superficie: "#FFFFFF", // cartões
-    texto: "#1B1530",
-    textoSuave: "#5E5873",
-    borda: "#E4E0F2",
+    texto: "#141414",
+    textoSuave: "#5A5F6B",
+    borda: "#E3E6EC",
     sucesso: "#16794C",
-    perigo: "#C62B3B",
-    aviso: "#9A5B00",
+    perigo: "#D42424",
+    aviso: "#8A6100",
   },
   /** Cor da barra do navegador no celular. */
-  corTema: "#5B3CDD",
+  corTema: "#004AAD",
 } as const;

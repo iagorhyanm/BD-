@@ -4,6 +4,7 @@ import { CalendarClock, Lock } from "lucide-react";
 import { formularioPublico, carimboInicio } from "@/server/dados/formularios-publico";
 import { fmt } from "@/lib/tempo";
 import { tema } from "@/theme.config";
+import { Marca, Faixa } from "@/components/marca";
 import { FormInscricao } from "./form";
 
 export const dynamic = "force-dynamic";
@@ -23,15 +24,15 @@ export default async function PaginaInscricao({ params }: { params: Promise<{ sl
         {f.temCapa ? (
           <img src={`/capa/${f.id}`} alt="" className="aspect-[16/7] w-full object-cover sm:mt-4 sm:rounded-3xl" />
         ) : (
-          <div className="h-28 bg-[linear-gradient(135deg,var(--primaria),color-mix(in_srgb,var(--primaria)_60%,var(--destaque)))] sm:mt-4 sm:rounded-3xl" />
+          <div className="relative h-28 overflow-hidden bg-primaria sm:mt-4 sm:rounded-3xl">
+            <Faixa className="absolute inset-x-0 bottom-0 h-2" />
+          </div>
         )}
         <div className="relative -mt-10 px-4">
           <div className="rounded-3xl border border-borda bg-superficie p-5 shadow-sm">
-            <div className="mb-3 flex items-center gap-2">
-              <img src={tema.logo} alt="" className="size-9 rounded-xl" />
-              <span className="text-sm font-semibold text-suave">
-                {tema.nome} · {tema.subtitulo}
-              </span>
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <Marca className="h-7" />
+              <span className="text-xs font-semibold text-suave">{tema.subtitulo}</span>
             </div>
             <h1 className="text-2xl font-extrabold leading-tight">{f.titulo}</h1>
             {f.descricao && <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-suave">{f.descricao}</p>}
