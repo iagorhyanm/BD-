@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+uploads-dev/
+uploads-test/
+test-results/
+playwright-report/
+.DS_Store
+tests/e2e/fixtures/video-45mb.mp4
+tests/e2e/fixtures/video-grande.mp4
+uploads-e2e/
+.next-e2e/
