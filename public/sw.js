@@ -1,9 +1,9 @@
 // Service worker simples: deixa o app instalável e mostra uma página amigável sem internet.
 // Nunca guarda dados da equipe nem arquivos (selfies/vídeos) em cache.
-const CACHE = "bandinha-v2";
+const CACHE = "bandinha-v3";
 const OFFLINE = "/offline.html";
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([OFFLINE, "/icons/icon-192.png", "/icons/logo-bandinha.png"])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([OFFLINE, "/icons/icon-192.png", "/icons/bandinha-logo-sem-fundo.png"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {

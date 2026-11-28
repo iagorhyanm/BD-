@@ -10,7 +10,7 @@ export const tema = {
   /** Ícone (quadrado) em /public. Pode ser .svg ou .png. */
   logo: "/icons/logo.png",
   /** Logo completa (ícone + nome), usada no topo das páginas. */
-  logoCompleto: "/icons/logo-bandinha.png",
+  logoCompleto: "/icons/bandinha-logo-sem-fundo.png",
   /** As quatro cores da faixa embaixo do nome “BANDINHA”. */
   faixa: ["#FFDE59", "#FF3131", "#004AAD", "#7ED957"],
   cores: {
