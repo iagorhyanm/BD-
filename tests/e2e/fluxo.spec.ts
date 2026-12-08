@@ -134,6 +134,7 @@ test("inscrição pública no celular: selfie, vídeo de ~45 MB em partes e inte
   await expect(page.getByText("Vídeo enviado!")).toBeVisible({ timeout: 150_000 });
   await page.getByRole("checkbox", { name: "Li e concordo com o termo acima." }).check();
   await print(page, "08-form-preenchido");
+  await page.waitForTimeout(8500); // tempo mínimo anti-spam (o upload local pode ser rápido demais)
   await page.getByRole("button", { name: "Enviar inscrição" }).click();
   await expect(page.getByText("Tudo certo!")).toBeVisible();
   await print(page, "09-confirmacao");

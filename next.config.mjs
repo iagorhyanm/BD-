@@ -10,6 +10,15 @@ const nextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "2mb" },
   },
+  // Nomes dos scripts sem "(equipe)" e "[id]": alguns proxies/CDNs codificam
+  // parênteses e colchetes na URL (%28, %5B) e o arquivo deixa de ser encontrado.
+  webpack(config, { isServer, dev }) {
+    if (!isServer && !dev) {
+      config.output.filename = "static/chunks/[contenthash].js";
+      config.output.chunkFilename = "static/chunks/[contenthash].js";
+    }
+    return config;
+  },
   async headers() {
     return [
       {
