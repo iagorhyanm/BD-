@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 // Roda depois de fluxo.spec.ts (que cria o EDG, a edição e puxa uma pessoa para a equipe).
@@ -190,4 +191,37 @@ test("painel, armazenamento, logs, duplicar edição e PWA", async ({ page }) =>
   await expect(page.getByRole("link", { name: "Repertório" }).last()).toBeVisible();
   await expect(page.getByRole("link", { name: "Administração" }).last()).toBeVisible();
   await print(page, "31-mais");
+});
+
+test("simulação: importa planilha CSV/JSON e apaga só a simulação", async ({ page }) => {
+  await entrar(page);
+  const arquivo = process.env.SIMULACAO_CSV ?? path.join(os.tmpdir(), `pessoas-simulacao-${sufixo()}.csv`);
+  if (!process.env.SIMULACAO_CSV) {
+    fs.mkdirSync(path.dirname(arquivo), { recursive: true });
+    const s = sufixo() === "iphone" ? "1" : "2";
+    fs.writeFileSync(
+      arquivo,
+      "﻿id,nome,data_nascimento,telefone,sexo,ja_trabalhou_ejc,historico_ejc,cidade,instrumentos,motivo,foto\n" +
+        `01,Simulado Um ${sufixo()},11/11/1996,(94) 9000${s}-0001,Masculino,Não,—,Nova Ipixuna,"Canto, Bateria","Quero servir.",foto_01.jpg\n` +
+        `02,Simulada Dois ${sufixo()},25/05/1997,(94) 9000${s}-0002,Feminino,Sim,2021 - Teatro,Marabá,"Canto, Baixo","Quero crescer, aprender.",foto_02.jpg\n`,
+    );
+  }
+  await page.goto("/admin/simulacao", { waitUntil: "networkidle" });
+  await page.getByTestId("sim-planilha").setInputFiles(arquivo);
+  await expect(page.getByText(/pessoas carregadas/)).toBeVisible();
+  await page.getByRole("button", { name: /^Inscrever/ }).click();
+  await expect(page.getByText(/inscrição\(ões\) de simulação criadas/)).toBeVisible({ timeout: 120_000 });
+  await print(page, "32-simulacao");
+  await page.goto("/selecao?sexo=F");
+  await print(page, "33-selecao-simulada");
+  if (!process.env.SIMULACAO_CSV) {
+    await expect(page.getByText(`Simulada Dois ${sufixo()}`)).toBeVisible();
+    await page.getByText(`Simulada Dois ${sufixo()}`).click();
+    await expect(page.getByText("Sim — Teatro (2021)")).toBeVisible();
+    await expect(page.getByText("Canto, Baixo")).toBeVisible();
+    await page.goto("/admin/simulacao");
+    await page.getByRole("button", { name: "Apagar simulação" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Apagar simulação" }).click();
+    await expect(page.getByText(/de simulação apagadas/)).toBeVisible();
+  }
 });

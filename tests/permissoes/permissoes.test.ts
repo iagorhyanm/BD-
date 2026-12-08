@@ -307,3 +307,21 @@ describe("arquivos", () => {
     expect(Buffer.compare(fs.readFileSync(`./uploads-test/${a.caminho}`), grande)).toBe(0);
   });
 });
+
+describe("simulação", () => {
+  it("só EDG importa e apaga; apagar não toca inscrições reais", async () => {
+    const { edg, slug, selfie, video, formId } = await formularioAbertoComArquivos();
+    const { importarSimulacao, apagarSimulacao } = await import("@/server/dados/simulacao");
+    await enviarInscricao(slug, envio(selfie, video, formId), meta); // inscrição real
+    const { ator: coord } = await criarUsuario("coordenador");
+    const pessoa = { nome: "Teste Simulado", nascimento: "2001-02-03", telefone: "(94) 90000-0001", sexo: "M" as const, cidade: "Marabá", jaTrabalhouEjc: false, ejcEquipe: null, ejcAno: null, respostas: {}, fotoBase64: null };
+    await expect(importarSimulacao(coord, formId, [pessoa], "https://youtu.be/abc")).rejects.toThrow(/EDG/);
+    await expect(importarSimulacao(null, formId, [pessoa], "https://youtu.be/abc")).rejects.toThrow();
+    const r = await importarSimulacao(edg, formId, [pessoa, { ...pessoa, nome: "Outra", sexo: "F" as const, telefone: "(94) 90000-0002" }], "https://youtu.be/abc");
+    expect(r.criadas).toBe(2);
+    expect(await contar("inscricoes")).toBe(3);
+    await expect(apagarSimulacao(coord, formId)).rejects.toThrow(/EDG/);
+    expect((await apagarSimulacao(edg, formId)).apagadas).toBe(2);
+    expect(await contar("inscricoes")).toBe(1);
+  });
+});

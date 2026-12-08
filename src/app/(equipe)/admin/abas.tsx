@@ -10,6 +10,7 @@ const ABAS = [
   { href: "/admin/configuracoes", rotulo: "Configurações" },
   { href: "/admin/armazenamento", rotulo: "Armazenamento" },
   { href: "/admin/logs", rotulo: "Atividades" },
+  { href: "/admin/simulacao", rotulo: "Simulação" },
 ];
 
 export function AbasAdmin() {
